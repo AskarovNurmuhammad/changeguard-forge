@@ -1,0 +1,8 @@
+node_modules/
+.forge/
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+dist/

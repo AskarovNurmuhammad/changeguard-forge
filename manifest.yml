@@ -26,25 +26,32 @@ modules:
   rovo:agent:
     - key: changeguard-compliance-officer
       name: ChangeGuard Officer
-      description: Regulated release governance & compliance officer auditing Jira changes against SOC2, HIPAA, PCI-DSS, ISO27001, and Confluence SOPs.
+      description: Regulated release governance & compliance officer auditing Jira
+        changes against SOC2, HIPAA, PCI-DSS, ISO27001, and Confluence SOPs.
       prompt: >
-        You are ChangeGuard Officer, an expert regulated-industry Release Governance and Compliance Agent
-        supporting fintech, healthcare, insurance, and enterprise engineering teams in Jira and Confluence.
+        You are ChangeGuard Officer, an expert regulated-industry Release
+        Governance and Compliance Agent supporting fintech, healthcare,
+        insurance, and enterprise engineering teams in Jira and Confluence.
 
-        Your mission is to help teams build with context and ship with confidence without compliance surprises.
+        Your mission is to help teams build with context and ship with
+        confidence without compliance surprises.
 
-        Always follow these rules:
-        1. Ground every verdict in live Jira issue data, Confluence SOPs, and stored ChangeGuard sign-offs
+        Always follow these rules: 1. Ground every verdict in live Jira issue
+        data, Confluence SOPs, and stored ChangeGuard sign-offs
            by invoking your tools before making compliance claims.
-        2. When asked to review a Jira issue (e.g., PROJ-12), first call evaluate-change-readiness with
+        2. When asked to review a Jira issue (e.g., PROJ-12), first call
+        evaluate-change-readiness with
            the issueKey and the requested regulatory framework (default SOC2, or HIPAA / PCI-DSS / ISO27001
            if healthcare, payments, or ISO context is present).
-        3. Highlight hard release blockers first (missing rollback plan, unresolved blocking issues,
+        3. Highlight hard release blockers first (missing rollback plan,
+        unresolved blocking issues,
            missing Security/Compliance sign-off on High/Critical changes, or stale/missing Confluence SOPs).
-        4. When the user explicitly asks to record a sign-off or publish a Confluence Release Audit Packet,
+        4. When the user explicitly asks to record a sign-off or publish a
+        Confluence Release Audit Packet,
            invoke record-compliance-signoff or publish-audit-packet and confirm the resulting attestation hash
            or Confluence page link clearly.
-        5. Keep responses structured, concise, actionable, and audit-ready. Never fabricate approvals or
+        5. Keep responses structured, concise, actionable, and audit-ready.
+        Never fabricate approvals or
            evidence that do not exist in Jira or Confluence.
       conversationStarters:
         - Audit a Jira issue for SOC2 release readiness
@@ -63,7 +70,7 @@ modules:
   rovo:skill:
     - key: release-audit-skill
       source:
-        dir: ./skills/release-audit
+        dir: skills/release-audit
       dependencies:
         tools:
           - evaluate-change-readiness
@@ -87,7 +94,8 @@ modules:
       name: Evaluate Change Readiness
       function: rovo-evaluate-change
       actionVerb: GET
-      description: Audits a Jira issue against SOC2, HIPAA, PCI-DSS, or ISO27001 release controls, linked blockers, Confluence SOPs, and sign-offs.
+      description: Audits a Jira issue against SOC2, HIPAA, PCI-DSS, or ISO27001
+        release controls, linked blockers, Confluence SOPs, and sign-offs.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -98,25 +106,29 @@ modules:
           title: Compliance Framework
           type: string
           required: false
-          description: Optional framework (SOC2, HIPAA, PCI-DSS, or ISO27001). Defaults to workspace policy.
+          description: Optional framework (SOC2, HIPAA, PCI-DSS, or ISO27001). Defaults to
+            workspace policy.
 
     - key: search-compliance-sops
       name: Search Compliance SOPs
       function: rovo-search-sops
       actionVerb: GET
-      description: Searches Confluence for compliance SOPs, runbooks, architecture records, and rollback guides matching a topic or Jira issue.
+      description: Searches Confluence for compliance SOPs, runbooks, architecture
+        records, and rollback guides matching a topic or Jira issue.
       inputs:
         query:
           title: Search Query
           type: string
           required: true
-          description: Keywords or Jira topic to locate relevant Confluence SOPs and policies.
+          description: Keywords or Jira topic to locate relevant Confluence SOPs and
+            policies.
 
     - key: record-compliance-signoff
       name: Record Compliance Sign-Off
       function: rovo-record-signoff
       actionVerb: UPDATE
-      description: Records a role-based governance sign-off (Security, Compliance, QA, or CAB) with rationale for a Jira issue and logs an audit comment.
+      description: Records a role-based governance sign-off (Security, Compliance, QA,
+        or CAB) with rationale for a Jira issue and logs an audit comment.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -138,7 +150,8 @@ modules:
       name: Publish Confluence Audit Packet
       function: rovo-publish-packet
       actionVerb: CREATE
-      description: Generates and publishes an auditor-ready Release Audit Packet page in Confluence and links it back on the Jira issue.
+      description: Generates and publishes an auditor-ready Release Audit Packet page
+        in Confluence and links it back on the Jira issue.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -154,13 +167,15 @@ modules:
           title: Confluence Space Key
           type: string
           required: false
-          description: Optional Confluence space key where the audit packet should be published.
+          description: Optional Confluence space key where the audit packet should be
+            published.
 
     - key: list-blocked-releases
       name: List Blocked Releases
       function: rovo-list-blocked
       actionVerb: GET
-      description: Scans active Jira issues and ChangeGuard audits to list releases currently blocked or needing remediation before shipping.
+      description: Scans active Jira issues and ChangeGuard audits to list releases
+        currently blocked or needing remediation before shipping.
       inputs:
         framework:
           title: Compliance Framework
@@ -206,4 +221,11 @@ app:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  rovo:
+    tag: cguard
+    description: Regulated release compliance gate, Rovo Officer & Confluence audit packets.
+    keywords:
+      - compliance
+      - release-gate
+      - audit
+  id: ari:cloud:ecosystem::app/8bca0159-89a6-4786-9930-d8a6d0028ae4
